@@ -1,0 +1,8 @@
+{
+  "name": "focus-reel",
+  "private": true,
+  "description": "Screen recordings that zoom in on the action. Runs in the browser.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
