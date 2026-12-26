@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://altairmakes.github.io/focus-reel/sitemap.xml

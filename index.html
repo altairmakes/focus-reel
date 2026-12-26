@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Reel: screen recordings that zoom in on the action</title>
+<meta name="description" content="Record your screen or drop in a video. Focus Reel finds where things happen, adds smooth zooms and a clean frame, and saves an MP4 for X. Free, no upload, no watermark.">
+<meta name="google-site-verification" content="C5LZsVQWWza1w16e-MsJ28sj8_MYkYz0toXIkgbIr5E" />
+<link rel="canonical" href="https://altairmakes.github.io/focus-reel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Focus Reel: screen recordings that zoom in on the action">
+<meta property="og:description" content="Smooth zooms, a clean frame and an MP4 for X. Runs in your browser. Free, no upload, no watermark.">
+<meta property="og:url" content="https://altairmakes.github.io/focus-reel/">
+<meta property="og:image" content="https://altairmakes.github.io/focus-reel/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff7a45'/%3E%3Crect x='7' y='9' width='18' height='14' rx='3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="kit/motion.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Focus Reel","url":"https://altairmakes.github.io/focus-reel/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Record your screen or drop in a video, get smooth automatic zooms and a framed MP4. Runs in the browser."}
+</script>
+</head>
+<body>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<a class="skip" href="#studio">Skip to the studio</a>
+
+<header class="topbar glass" id="topbar">
+  <a class="brand" href="#top" rel="home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><rect class="b-scr" x="7" y="9" width="18" height="14" rx="3"/><circle cx="16" cy="16" r="3"/></svg>
+    Focus Reel
+  </a>
+  <nav class="topbar-nav" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#studio">Open the studio</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="h1">Screen recordings <em>that</em> zoom in <em>on</em> the action.</h1>
+      <p class="hero-sub">Record your screen or drop in a video. Focus Reel finds where things happen, adds smooth zooms and a clean frame, and saves an MP4 you can post. Free, no upload, no watermark.</p>
+      <div class="hero-act">
+        <a class="btn-glow magnet" href="#studio"><span class="k-shine">Open the studio</span></a>
+        <a class="link-quiet glass" href="#how">How it finds the action</a>
+      </div>
+    </div>
+    <div class="stage3d" id="stage3d">
+      <div class="demo-frame" id="demoFrame">
+        <canvas id="demo" role="img" aria-label="Sample: a made-up app recording, zooming in on a button, a text field and a confirm button"></canvas>
+      </div>
+      <div class="demo-bar">
+        <div class="ab glass" role="group" aria-label="Compare">
+          <button type="button" data-mode="before" aria-pressed="false">Plain recording</button>
+          <button type="button" data-mode="after" aria-pressed="true">With Focus Reel</button>
+        </div>
+        <div class="demo-line" aria-hidden="true"><div class="demo-segs" id="demoSegs"></div><i class="demo-head" id="demoHead"></i></div>
+        <span class="demo-note">Sample screen, drawn live</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Free</span><span>No sign-up</span><span>Nothing uploaded</span><span>No watermark</span><span>MP4 for X</span><span>16:9, 1:1 and 9:16</span>
+    <span>Free</span><span>No sign-up</span><span>Nothing uploaded</span><span>No watermark</span><span>MP4 for X</span><span>16:9, 1:1 and 9:16</span>
+  </div></div>
+
+  <section class="how" id="how" aria-labelledby="howH">
+    <div class="how-pin">
+      <div class="how-text">
+        <h2 id="howH">How it finds the action</h2>
+        <ol class="steps">
+          <li class="step is-on"><b>It watches for change.</b> <span>Every tenth of a second it compares the frame with the one before, on a 32 × 18 grid.</span></li>
+          <li class="step"><b>Busy spots become moments.</b> <span>A menu opening, text being typed or a button turning blue lights up a few cells. Those cells mark where to look.</span></li>
+          <li class="step"><b>Noise is ignored.</b> <span>Scrolling changes the whole screen, a clock changes all the time. Both are skipped.</span></li>
+          <li class="step"><b>The camera eases in and follows.</b> <span>Each moment gets a zoom that glides in and out on a spring. While zoomed, it follows the cursor and the typing.</span></li>
+        </ol>
+      </div>
+      <div class="how-stage">
+        <div class="grid-view">
+          <canvas id="gridCanvas" aria-label="Sample screen with the changed grid cells lit up"></canvas>
+          <p class="grid-cap" id="gridCap">Cells that changed in the last tenth of a second</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pace" id="pace" aria-labelledby="skipH">
+    <div class="skip-in">
+      <div class="skip-copy">
+        <h2 id="skipH">Skip the waiting.</h2>
+        <p>Loading spinners, a slow build, a pause while you think. Focus Reel finds the parts where nothing moves on screen and nobody talks, and plays them 4× faster. Everything else stays at normal speed.</p>
+      </div>
+      <div class="skip-demo">
+        <div class="skip-strip" id="skipStrip"><i class="a" data-s="4" style="flex-grow:4"></i><i class="q" data-s="6" style="flex-grow:6"></i><i class="a" data-s="7" style="flex-grow:7"></i><i class="q" data-s="5" style="flex-grow:5"></i><i class="a" data-s="9" style="flex-grow:9"></i><i class="q" data-s="7" style="flex-grow:7"></i><i class="a" data-s="4" style="flex-grow:4"></i></div>
+        <div class="skip-legend"><span class="lg a">Something happens</span><span class="lg q">Nothing moves, nobody talks</span></div>
+        <p class="skip-time"><b id="skipT">0:42</b> <span id="skipL">sample recording</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet" id="studio">
+    <section class="studio" aria-labelledby="studioH">
+      <div class="studio-head">
+        <h2 id="studioH">The studio</h2>
+        <p>Your video stays on this device. Nothing is sent anywhere.</p>
+      </div>
+
+      <div class="start" id="start">
+        <div class="start-card rec-card">
+          <h3>Record your screen</h3>
+          <p>Pick a window, a tab or the whole screen. Stop when you are done.</p>
+          <label class="check"><input type="checkbox" id="mic"> <span>Also record my microphone</span></label>
+          <button class="btn-main" type="button" id="recBtn"><i class="rec-dot" aria-hidden="true"></i>Start recording</button>
+          <p class="note" id="recNote"></p>
+        </div>
+        <label class="start-card drop" id="drop">
+          <input type="file" id="file" accept="video/*" class="sr">
+          <h3>Or use a video you have</h3>
+          <p>Drop an MP4, MOV or WebM here, or tap to choose one. Works on phones too.</p>
+          <span class="btn-line as-btn">Choose a video</span>
+        </label>
+      </div>
+      <ol class="next-steps" id="nextSteps" aria-label="What happens next">
+        <li><b>Zooms are placed for you.</b> <span>Pick Calm, Lively or Off to choose how many.</span></li>
+        <li><b>Click the video to add your own.</b> <span>It zooms right there for 3 seconds. Scroll the mouse wheel to zoom in or out.</span></li>
+        <li><b>Change or delete any zoom.</b> <span>Drag the orange block on the timeline to move it or its edges to resize it. Press × on a block to delete it.</span></li>
+      </ol>
+
+      <div class="recording" id="recording" hidden>
+        <span class="rec-live"><i class="rec-dot" aria-hidden="true"></i>Recording <b id="recTime">0:00</b></span>
+        <button class="btn-main" type="button" id="stopBtn">Stop and edit</button>
+      </div>
+
+      <div class="busy" id="busy" hidden>
+        <p id="busyText">Finding the action…</p>
+        <div class="bar"><i id="busyBar"></i></div>
+      </div>
+
+      <div class="editor" id="editor" hidden>
+        <div class="ed-main">
+          <div class="ed-preview" id="pv" data-lenis-prevent><canvas id="out" aria-label="Preview of your video with zooms"></canvas>
+            <p class="pick-hint" id="pickHint" hidden>Click the spot this zoom should focus on</p>
+          </div>
+          <div class="transport">
+            <button class="icon-btn" type="button" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+            <span class="time"><b id="tNow">0:00</b> / <span id="tDur">0:00</span></span>
+            <span class="tb-btns"><button class="btn-line sm danger" type="button" id="delZoom2" hidden>Delete zoom</button><button class="btn-line sm" type="button" id="addZoom">Add zoom here</button></span>
+          </div>
+          <div class="timeline" id="timeline" aria-label="Timeline">
+            <div class="tl-trim" id="trimL" role="slider" tabindex="0" aria-label="Start of video"></div>
+            <div class="tl-track" id="track"><canvas class="tl-cam" id="camStrip" aria-hidden="true"></canvas><div class="tl-quiet" id="quiet" aria-hidden="true"></div><div class="tl-segs" id="segs"></div><i class="tl-head" id="head"></i></div>
+            <div class="tl-trim r" id="trimR" role="slider" tabindex="0" aria-label="End of video"></div>
+          </div>
+          <p class="tl-help">The light band shows how far the camera is zoomed at each moment. Scroll the mouse wheel over the video to zoom in or out at that spot. Drag a zoom to move it, drag its edges to change its length. Drag the side handles to cut the start or end.</p>
+        </div>
+
+        <aside class="ed-side">
+          <section class="panel" id="segPanel">
+            <h3 id="segTitle">Zooms</h3>
+            <div class="seg-amount" role="radiogroup" aria-label="Automatic zooms" id="amount">
+              <label><input type="radio" name="amount" value="off"><span>Off</span></label>
+              <label><input type="radio" name="amount" value="calm" checked><span>Calm</span></label>
+              <label><input type="radio" name="amount" value="lively"><span>Lively</span></label>
+            </div>
+            <p class="hint-strong">Click the video to zoom there. The zoom starts at that moment and lasts 3 seconds.</p>
+            <p class="muted" id="segInfo"></p>
+            <div class="seg-edit" id="segEdit" hidden>
+              <label for="zoomLvl">Zoom <b id="zoomVal">1.8×</b></label>
+              <input type="range" id="zoomLvl" min="1.2" max="3" step="0.1">
+              <label class="check"><input type="checkbox" id="follow"> <span>Follow the action (cursor, typing)</span></label>
+              <div class="row-btns">
+                <button class="btn-line sm" type="button" id="refocus">Pick focus spot</button>
+                <button class="btn-line sm danger" type="button" id="delZoom">Delete zoom</button>
+              </div>
+            </div>
+            <button class="link-btn" type="button" id="clearZooms">Remove all zooms</button>
+          </section>
+
+          <section class="panel" id="pacePanel">
+            <h3>Skip the waiting</h3>
+            <label class="check"><input type="checkbox" id="fastOn" checked> <span>Speed up the quiet parts</span></label>
+            <p class="muted" id="paceInfo"></p>
+          </section>
+
+          <section class="panel">
+            <h3>Look</h3>
+            <div class="backs" id="backs" role="group" aria-label="Background"></div>
+            <label for="pad">Space around <b id="padVal"></b></label>
+            <input type="range" id="pad" min="0" max="0.14" step="0.01">
+            <label for="radius">Rounded corners</label>
+            <input type="range" id="radius" min="0" max="1" step="0.05">
+            <label class="check"><input type="checkbox" id="shadow"> <span>Soft shadow</span></label>
+          </section>
+
+          <section class="panel">
+            <h3>Size</h3>
+            <div class="seg" id="sizes">
+              <label><input type="radio" name="size" value="wide" checked><span>16:9</span></label>
+              <label><input type="radio" name="size" value="square"><span>1:1</span></label>
+              <label><input type="radio" name="size" value="tall"><span>9:16</span></label>
+            </div>
+            <button class="btn-main wide" type="button" id="exportBtn">Export video</button>
+            <div class="exporting" id="exporting" hidden>
+              <div class="bar"><i id="expBar"></i></div>
+              <p class="muted"><span id="expText">Exporting…</span> Keep this tab open. <button class="link-btn" type="button" id="cancelExp">Stop</button></p>
+            </div>
+            <p class="muted" id="fmtNote"></p>
+            <button class="link-btn" type="button" id="restart">Start over with another video</button>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="honest" aria-labelledby="honestH">
+      <h2 id="honestH">What it can see, and what it can't</h2>
+      <div class="two">
+        <div>
+          <h3>It sees</h3>
+          <ul class="ticks">
+            <li>Parts of the screen that change: menus, dialogs, typing, buttons that light up</li>
+            <li>The cursor moving in the video, so a zoom can follow it</li>
+            <li>Whether the whole screen moved, like a scroll, so it can stay wide</li>
+            <li>Spots that flicker all the time, like a clock, so it can skip them</li>
+            <li>Quiet stretches: no change on screen and no sound, so they can play faster</li>
+          </ul>
+        </div>
+        <div>
+          <h3>It can't see</h3>
+          <ul class="crosses">
+            <li>Your clicks. Browsers don't share them with web pages, so it goes by what changes on screen.</li>
+            <li>Why something changed. A busy ad can pull a zoom its way.</li>
+          </ul>
+          <p class="muted">So every zoom is yours to fix: move it, resize it, delete it, or add your own and click where it should look.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="formats" id="formats" aria-labelledby="fmtH">
+      <h2 id="fmtH">Ready for where you post</h2>
+      <div class="fs" id="fs">
+        <div class="fs-tabs" role="tablist" aria-label="Video shape">
+          <button type="button" role="tab" id="fsTab0" aria-controls="fsSlide0" aria-selected="true" data-i="0">16:9</button>
+          <button type="button" role="tab" id="fsTab1" aria-controls="fsSlide1" aria-selected="false" tabindex="-1" data-i="1">1:1</button>
+          <button type="button" role="tab" id="fsTab2" aria-controls="fsSlide2" aria-selected="false" tabindex="-1" data-i="2">9:16</button>
+          <i class="fs-line" id="fsLine"></i>
+        </div>
+        <div class="fs-stage" id="fsStage">
+          <div class="fs-slide" role="tabpanel" id="fsSlide0" aria-labelledby="fsTab0" data-back="dusk">
+            <div class="fs-l fs-word" aria-hidden="true"><span>Wide</span></div>
+            <div class="fs-l fs-shot"><canvas class="fs-canvas" data-size="wide" aria-hidden="true"></canvas></div>
+            <div class="fs-l fs-cap"><b>16:9 · 1920 × 1080</b><span>X, YouTube, LinkedIn</span></div>
+          </div>
+          <div class="fs-slide" role="tabpanel" id="fsSlide1" aria-labelledby="fsTab1" data-back="ocean" hidden>
+            <div class="fs-l fs-word" aria-hidden="true"><span>Square</span></div>
+            <div class="fs-l fs-shot"><canvas class="fs-canvas" data-size="square" aria-hidden="true"></canvas></div>
+            <div class="fs-l fs-cap"><b>1:1 · 1080 × 1080</b><span>X and Instagram feed</span></div>
+          </div>
+          <div class="fs-slide" role="tabpanel" id="fsSlide2" aria-labelledby="fsTab2" data-back="mint" hidden>
+            <div class="fs-l fs-word" aria-hidden="true"><span>Tall</span></div>
+            <div class="fs-l fs-shot"><canvas class="fs-canvas" data-size="tall" aria-hidden="true"></canvas></div>
+            <div class="fs-l fs-cap"><b>9:16 · 1080 × 1920</b><span>Reels, Shorts, TikTok</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="muted fmt-foot">Chrome, Edge and Safari save MP4. Firefox saves WebM, which X does not take, so use one of the others for X.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faqH">
+      <h2 id="faqH">Questions</h2>
+      <div class="faq-list">
+        <details><summary>Is my video uploaded anywhere?</summary><p>No. Recording, zooms and export all happen in your browser. Close the tab and it is gone.</p></details>
+        <details><summary>Is it really free? Is there a watermark?</summary><p>Free, no account, no watermark on the video.</p></details>
+        <details><summary>Why does export take as long as the video?</summary><p>The studio plays your video once and records the framed picture with its sound, so a 40 second clip takes about 40 seconds. Keep the tab open while it runs.</p></details>
+        <details><summary>How do I add, change or delete a zoom?</summary><p>Click the video where you want a zoom and it starts at that moment for 3 seconds. Each zoom is an orange block on the timeline: drag it to move it, drag its edges to make it longer or shorter, use the Zoom slider or the mouse wheel to change how close it gets, and press Delete zoom (or the Delete key) to remove it. Remove all zooms clears everything.</p></details>
+        <details><summary>What does "Speed up the quiet parts" do?</summary><p>It finds stretches longer than about a second where nothing changes on screen and the sound is quiet, like waiting for a page to load. Those play 4× faster and silent, so the saved video is shorter. Anything with talking or movement stays at normal speed. The quiet parts are striped on the timeline, and you can turn it off.</p></details>
+        <details><summary>Does it follow my mouse?</summary><p>While a zoom is on, yes: it spots the cursor moving in the video and glides after it, and does the same for typing. It can't see clicks, so zooms start where the picture changes. You can turn following off for any zoom.</p></details>
+        <details><summary>Can I record on my phone?</summary><p>Phone browsers cannot record the screen from a web page. Record with your phone's own screen recorder, then drop the video in here.</p></details>
+        <details><summary>Is the sound kept?</summary><p>Yes. Sound from the recording, and your microphone if you turned it on, ends up in the exported video.</p></details>
+        <details><summary>How long can a video be?</summary><p>There is no set limit, but everything lives in your device's memory. A few minutes is comfortable on most computers.</p></details>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Made by altairmakes. Free to use. Built with GSAP, Lenis and three.js.</p>
+      <p><a href="https://github.com/altairmakes/focus-reel">Source on GitHub</a></p>
+    </footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<video id="src" playsinline preload="auto" class="src-video" aria-hidden="true"></video>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="kit/motion.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="field.js" defer></script>
+<script src="studio.js" defer></script>
+<script src="story.js" defer></script>
+</body>
+</html>
