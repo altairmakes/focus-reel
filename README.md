@@ -1,6 +1,6 @@
 ﻿# Focus Reel
 
-[![tests](https://github.com/altairmakes/focus-reel/actions/workflows/test.yml/badge.svg)](https://github.com/altairmakes/focus-reel/actions/workflows/test.yml)
+[![tests](https://github.com/altairmakes/focus-reel/actions/workflows/main.yml/badge.svg)](https://github.com/altairmakes/focus-reel/actions/workflows/main.yml)
 
 Screen recordings that zoom in on the action. Record your screen or drop in a video. Focus Reel finds where things happen, adds smooth zooms, a clean frame and a background, and saves an MP4 you can post on X.
 
